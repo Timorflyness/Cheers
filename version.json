@@ -1,14 +1,12 @@
 {
-  "versionCode": 2315,
-  "versionName": "23.15",
+  "versionCode": 2316,
+  "versionName": "23.16",
   "size": 15409478,
-  "md5": "BEF789B53DF998A59CDE1E9F2512F640",
-  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.15-release.apk",
+  "md5": "A628147C601011277B498A875624F5A4",
+  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.16-release.apk",
   "changelog": [
-    "自动更新和打赏解锁名单全部改走 GitHub（Timorflyness/Cheers 仓库）",
-    "解锁名单地址：raw.githubusercontent.com/Timorflyness/Cheers/main/pay_uids.json",
-    "版本清单地址：raw.githubusercontent.com/Timorflyness/Cheers/main/version.json",
-    "拉清单和下载 APK 都加了时间戳，绕开 GitHub raw 的 CDN 缓存，发版后能立刻检查到",
-    "功能本身不变，仍是二维码打赏 + 云端 uid 名单放行"
+    "修掉更新检查崩溃：清单里 changelog 是数组，旧解析当成字符串直接抛 IllegalArgument，现在对象/数组/数字都能安全读",
+    "整个更新检查包了异常兜底，以后清单写坏只会提示「解析失败」，不会再闪退",
+    "自动更新与解锁名单继续走 GitHub（main 分支）"
   ]
 }
