@@ -1,11 +1,12 @@
 {
-  "versionCode": 2318,
-  "versionName": "23.18",
-  "size": 15409478,
-  "md5": "20858E475F9871ECA2C78504569D4CEC",
-  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.18-release.apk",
+  "versionCode": 2320,
+  "versionName": "23.20",
+  "size": 15425862,
+  "md5": "C70A25A0476EED96419E11E125B69E11",
+  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.20-release.apk",
   "changelog": [
-    "AI 分区播放页加了倍速："
-    
+    "AI 分区播放页去掉整条顶栏：剧名/集数不再压着状态栏撞时间电量，只留左上角 ✕ 和右侧「倍速 / 全屏」两个小胶囊，整体让到状态栏下方",
+    "上下滑换集加了过渡动画：跟手拖动时视频随手指移动并轻微淡出，够阈值就整块滑出屏幕、新一集从反方向滑进来；滑不够则弹簧回弹，对齐竖屏 feed 的手感",
+    "AI剧分区（推荐/热播/新剧/预约……）加了内存缓存：切到别的页面再回来，榜单、列表和滑动位置直接复用，不再白屏重拉；解锁名单也改成 10 分钟内不重复请求，省流量也更快"
   ]
 }
