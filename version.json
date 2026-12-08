@@ -1,0 +1,14 @@
+{
+  "versionCode": 2315,
+  "versionName": "23.15",
+  "size": 15409478,
+  "md5": "BEF789B53DF998A59CDE1E9F2512F640",
+  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.15-release.apk",
+  "changelog": [
+    "自动更新和打赏解锁名单全部改走 GitHub（Timorflyness/Cheers 仓库）",
+    "解锁名单地址：raw.githubusercontent.com/Timorflyness/Cheers/main/pay_uids.json",
+    "版本清单地址：raw.githubusercontent.com/Timorflyness/Cheers/main/version.json",
+    "拉清单和下载 APK 都加了时间戳，绕开 GitHub raw 的 CDN 缓存，发版后能立刻检查到",
+    "功能本身不变，仍是二维码打赏 + 云端 uid 名单放行"
+  ]
+}
