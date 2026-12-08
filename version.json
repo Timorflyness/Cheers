@@ -5,8 +5,6 @@
   "md5": "F41D0E3B9BA6789AED749C8CAD1E944C",
   "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.37-release.apk",
   "changelog": [
-    "AI 播放页新增长按 2 倍速：按住画面 0.4 秒进入 2 倍播放，松手立刻回到原来选的倍速档；锁屏手势状态下不触发",
-    "2 倍速提示「2 倍速播放中 · 松手恢复」放在竖屏画面上方的黑边里，不压视频画面；全屏时贴顶部显示",
-    "长按期间不会误触发单击显隐控制条、也不会误触双击暂停；倍速改动不写入偏好，松手即恢复"
+    "修复大量bug....下载慢是github的问题，请加群1087762919"
   ]
 }
