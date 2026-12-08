@@ -5,8 +5,7 @@
   "md5": "20858E475F9871ECA2C78504569D4CEC",
   "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-23.18-release.apk",
   "changelog": [
-    "AI 分区（漫剧/红果）播放页加了倍速：右上角「倍速」胶囊，点开是 0.5x / 0.75x / 1x / 1.25x / 1.5x / 2x 档位条，选了立即生效",
-    "倍速记在本机，换集、自动连播、退出重进都沿用上次那一档；非 1 倍时胶囊高亮，一眼能看出不是原速",
-    "全屏横屏时倍速档位单独浮在底部，一样能调"
+    "AI 分区播放页加了倍速："
+    
   ]
 }
