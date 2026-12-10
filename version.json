@@ -1,11 +1,14 @@
 {
-  "versionCode": 2428,
-  "versionName": "24.26",
-  "size": 15729045,
-  "md5": "A275EC8A10BED713901B50A2213896B7",
-  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-24.26-release.apk",
+  "versionCode": 2463,
+  "versionName": "24.61",
+  "size": 15876505,
+  "md5": "D0FD5DA5244CBB54141432443C168FB8",
+  "url": "https://raw.githubusercontent.com/Timorfness/Cheers/main/Cheers-24.61-release.apk",
   "changelog": [
-    "修复抖音分区的bug"
-   
+    "「我的抖音」三个分区改成内存常驻：发布 / 收藏 / 点赞 只要完整拉过一次，之后关掉再进来就是原样照抄，列表、游标、已到底标记全在内存里，一个请求都不再发",
+    "UP 主个人空间同样常驻内存：第二次点头像直接出现，不再重走「接口翻页 + 主页滚屏补齐」那十几秒",
+    "只有点右上角「刷新」才会真正重新拉；刚收藏 / 点赞的视频照样插到分区最前面，取消时一起摘掉",
+    "发评论补了一条真输入法通道：合成事件被 Draft.js 丢掉时，改为走 WebView 输入法上屏再点发送（日志会写「IME插字=… 回读=…」）",
+    "关注真写入抖音、小黄鸭进度条默认开启、点赞红心 / 收藏黄星内部填充均沿用上一版"
   ]
 }
