@@ -1,16 +1,13 @@
-{
-  "versionCode": 2426,
-  "versionName": "24.26",
-  "size": 15876505,
-  "md5": "D0FD5DA5244CBB54141432443C168FB8",
-  "url": "https://raw.githubusercontent.com/Timorfness/Cheers/main/Cheers-24.61-release.apk",
+﻿{
+  "versionCode": 2496,
+  "versionName": "24.94",
+  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-24.94-release.apk",
+  "size": 16007577,
+  "md5": "AF3F59E7D4CB1226FFE3FF0022731196",
+  "minSdk": 26,
   "changelog": [
-    "抖音视频
-1.修复楼中楼回复
-2.我的页面，发布、点赞、收藏能够正常使用了（第一次有点慢，等加载完就好了。）
-3.点赞收藏功能正常使用，官方 APP 可以查。
-4.视频支持倍速播放。
-5.优化搜索功能。
-"
+    "仅版本号更新（2496 / 24.94），功能与 24.93 完全一致",
+    "完结卡整页覆盖，「现在就播 / 不看了」完整可见可点",
+    "自动连播从 0:00 开始；分 P 与单视频各自记忆播放进度"
   ]
 }
