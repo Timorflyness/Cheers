@@ -1,16 +1,10 @@
 ﻿{
-  "versionCode": 2496,
-  "versionName": "24.94",
-  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-24.94-release.apk",
-  "size": 16007577,
-  "md5": "AF3F59E7D4CB1226FFE3FF0022731196",
-  "minSdk": 26,
+  "versionCode": 2519,
+  "versionName": "25.17",
+  "size": 16023957,
+  "md5": "93CCED9B0CD2577C73D4D1BA4EB71DB3",
+  "url": "https://raw.githubusercontent.com/Timorflyness/Cheers/main/Cheers-25.17-release.apk",
   "changelog": [
-    "抖音视频
-1、优化抖音分区 UI。
-2、增加弹幕功能。
-3、评论支持表情图片发送，真实可用。
-4、优化功耗与流畅度。
-5、增加下载功能，基本上所有视频都能下载，下载极快！"
+    "试用说明文案：删掉「服务器和流量一直是我自己贴」，改成「我也知道收费很反感，但是扛不住啊」"
   ]
 }
