@@ -5,5 +5,5 @@
   "md5": "59410EEE2DB328BBFAB5625F1386ECA1",
   "sha256": "cd2f59bbb6f7c795390dd60ead9313b1f464afdbe59dccfcac58cbe0584244f5",
   "url": "https://gitee.com/timorsaa/cheers/raw/master/Cheers-25.63.105.1-release.apk",
-  "changelog": "抖音横屏视频恢复原来的竖屏页布局：视频画面回到居中，作者/文案/时间回到页面底部，去掉 105.0 的上移排版和模糊背景；\n保留 105.0 的直播间空白区点穿修复（点/滑下方空白不再误切下一间直播间）；\n内部版本号 2763，可直接覆盖安装。"
+  "changelog": "抖音分区增加直播和精选页面，红果增加了红果短剧和红果漫剧页面，优化了大量的已知问题"
 }
