@@ -12,12 +12,16 @@ import okhttp3.Request
 import java.io.File
 
 /**
- * 版本检查：拉取 GitHub 仓库 version.json 清单，比对 versionCode，有新版则应用内下载 APK 并拉起安装。
+ * 版本检查：优先拉取 Gitee 仓库 version.json 清单，失败时回退 GitHub 清单，
+ * 比对 versionCode，有新版则应用内下载 APK 并拉起安装。
  * 清单字段：versionCode / versionName / url / changelog(notes) / md5 / size。
  */
 object Update {
-    /** GitHub 仓库清单直链（main 分支） */
-    const val MANIFEST_URL = "https://raw.githubusercontent.com/Timorflyness/Cheers/main/version.json"
+    /** Gitee 仓库清单直链（master 分支，国内访问稳定） */
+    const val MANIFEST_URL = "https://gitee.com/timorsaa/cheers/raw/master/version.json"
+
+    /** GitHub 仓库清单直链（备用） */
+    private const val MANIFEST_URL_GITHUB = "https://raw.githubusercontent.com/Timorflyness/Cheers/main/version.json"
 
     /** GitHub 内容 API：raw 被缓存或 403 时用它兜底 */
     private const val MANIFEST_API = "https://api.github.com/repos/Timorflyness/Cheers/contents/version.json?ref=main"
@@ -51,23 +55,26 @@ object Update {
             "Chrome/131.0.0.0 Safari/537.36"
 
     /**
-     * 拉清单：先请求 raw 直链（带时间戳绕开 CDN 缓存），失败再退到 GitHub 内容 API
-     * （base64 下发，不吃 raw 那套缓存）。
+     * 拉清单：先请求 Gitee raw 直链（带时间戳绕开 CDN 缓存），失败再回退 GitHub raw，
+     * 最后退到 GitHub 内容 API（base64 下发，不吃 raw 那套缓存）。
      */
     private suspend fun fetchManifest(): JsonObject? = kotlinx.coroutines.withContext(Dispatchers.IO) {
-        val direct = runCatching {
+        suspend fun fetchDirect(url: String): JsonObject? {
             val request = Request.Builder()
-                .url("$MANIFEST_URL?t=${System.currentTimeMillis()}")
+                .url("$url?t=${System.currentTimeMillis()}")
                 .header("User-Agent", BROWSER_UA)
                 .header("Accept", "*/*")
                 .build()
-            Net.client.newCall(request).execute().use { r ->
-                if (!r.isSuccessful) return@runCatching null
+            return Net.client.newCall(request).execute().use { r ->
+                if (!r.isSuccessful) return@use null
                 val body = r.body?.string().orEmpty()
-                if (body.isBlank()) null else json.parseToJsonElement(body) as? JsonObject
+                if (body.isBlank()) null else runCatching {
+                    json.parseToJsonElement(body) as? JsonObject
+                }.getOrNull()
             }
-        }.getOrNull()
-        if (direct != null) return@withContext direct
+        }
+        fetchDirect(MANIFEST_URL)?.let { return@withContext it }
+        runCatching { fetchDirect(MANIFEST_URL_GITHUB) }.getOrNull()?.let { return@withContext it }
         runCatching {
             val request = Request.Builder()
                 .url(MANIFEST_API)
@@ -191,6 +198,13 @@ object Update {
             out += "https://ghproxy.net/https://raw.githubusercontent.com/$user/$repo/$branch/$path"
             out += "https://github.com/$user/$repo/raw/$branch/$path"
         }
+        // Gitee 发行版直链作为主线路，顺手补一条 GitHub 同文件名线路兜底
+        if (url.contains("gitee.com/") && url.contains("/releases/download/")) {
+            val name = url.substringAfterLast('/')
+            if (name.endsWith(".apk", ignoreCase = true)) {
+                out += "https://github.com/Timorflyness/Cheers/raw/main/$name"
+            }
+        }
         return out.distinct()
     }
 
@@ -236,7 +250,11 @@ object Update {
                 val request = Request.Builder().url(u)
                     .header("User-Agent", BROWSER_UA)
                     .header("Accept", "*/*")
-                    .header("Referer", "https://github.com/Timorflyness/Cheers")
+                    .header(
+                        "Referer",
+                        if (hostOf(u).endsWith("gitee.com")) "https://gitee.com/timorsaa/cheers"
+                        else "https://github.com/Timorflyness/Cheers",
+                    )
                     .get().build()
                 dlClient.newCall(request).execute().use { resp ->
                     if (!resp.isSuccessful) {
