@@ -1,0 +1,66 @@
+package com.lihuan.bili.ui.home
+
+/** 抖音官方表情资产表（来自 /aweme/v1/web/emoji/list，共 214 枚，图片已内置在 assets/dy_emoji/）。
+ *  名字为不带方括号的显示名，值为 assets/dy_emoji 下的文件名。 */
+internal object DyEmojiCatalog {
+    val FILES: Map<String, String> = mapOf(
+        "微笑" to "weixiao.png", "色" to "aimu.png", "发呆" to "liangdai.png", "酷拽" to "kuye.png",
+        "抠鼻" to "koubi.png", "流泪" to "liulei.png", "捂脸" to "wulian.png", "发怒" to "fanu.png",
+        "呲牙" to "ziya.png", "尬笑" to "gaxiao.png", "害羞" to "haixiu.png", "调皮" to "keai.png",
+        "舔屏" to "tianping.png", "看" to "kan.png", "爱心" to "xin.png", "比心" to "bixin.png",
+        "赞" to "zan.png", "鼓掌" to "guzhang.png", "感谢" to "qidao.png", "抱抱你" to "baobaoni.png",
+        "玫瑰" to "meigui.png", "尴尬流汗" to "gangaliuhan.png", "戳手手" to "chuoshoushou.png", "星星眼" to "xingxingyan.png",
+        "杀马特" to "shamate.png", "黄脸干杯" to "huanglianganbei.png", "抱紧自己" to "baojinziji.png", "拜拜" to "baibai.png",
+        "热化了" to "rehuale.png", "黄脸祈祷" to "huanglianqidao.png", "懵" to "meng.png", "举手" to "jushou.png",
+        "加功德" to "jiagongde.png", "摊手" to "tanshou.png", "无语流汗" to "wuyuliuhan.png", "续火花吧" to "xuhuohuaba.png",
+        "点火" to "dianhuo.png", "哭哭" to "kuku.png", "吐舌小狗" to "tushexiaogou.png", "送花" to "songhua.png",
+        "爱心手" to "aixinshou.png", "贴贴" to "tietie.png", "灵机一动" to "lingguangyishan.png", "耶" to "ye.png",
+        "打脸" to "dalian.png", "大笑" to "daxiao.png", "机智" to "jizhi.png", "送心" to "songxin.png",
+        "666" to "666.png", "闭嘴" to "bizui.png", "来看我" to "laikanwo.png", "一起加油" to "yiqijiayou.png",
+        "哈欠" to "haqian.png", "震惊" to "zhenliang.png", "晕" to "yun.png", "衰" to "shuai.png",
+        "困" to "kun.png", "疑问" to "what.png", "泣不成声" to "qibuchengsheng.png", "小鼓掌" to "xiaoguzhang.png",
+        "大金牙" to "dajinya.png", "偷笑" to "touxiao.png", "石化" to "shihua.png", "思考" to "sikao.png",
+        "吐血" to "tuxie.png", "可怜" to "kelian.png", "嘘" to "xu.png", "撇嘴" to "piezui.png",
+        "笑哭" to "xiaoku.png", "奸笑" to "jianxiao.png", "得意" to "deyi.png", "憨笑" to "hanxiao.png",
+        "坏笑" to "huaixiao.png", "抓狂" to "zhuakuang.png", "泪奔" to "leiben.png", "钱" to "qian.png",
+        "恐惧" to "kongju.png", "愉快" to "xiao.png", "快哭了" to "kuaikule.png", "翻白眼" to "fanbaiyan.png",
+        "互粉" to "hufen.png", "我想静静" to "woxiangjingjing.png", "委屈" to "weiqu.png", "鄙视" to "bishi.png",
+        "飞吻" to "feiwen.png", "再见" to "zaijian.png", "紫薇别走" to "ziweibiezou.png", "听歌" to "tingge.png",
+        "求抱抱" to "qiubaobao.png", "绝望的凝视" to "zhoudongyudeningshi.png", "不失礼貌的微笑" to "masichundeweixiao.png", "不看" to "bukan.png",
+        "裂开" to "liekai.png", "干饭人" to "ganfanren.png", "庆祝" to "qingzhu.png", "吐舌" to "tushe.png",
+        "呆无辜" to "daiwugu.png", "白眼" to "baiyan.png", "猪头" to "zhutou.png", "冷漠" to "lengmo.png",
+        "暗中观察" to "anzhongguancha.png", "二哈" to "erha.png", "菜狗" to "caigou.png", "黑脸" to "heilian.png",
+        "展开说说" to "zhankaishuoshuo.png", "蜜蜂狗" to "mifenggou.png", "柴犬" to "huangchaiquan.png", "摸头" to "motou.png",
+        "皱眉" to "zhoumei.png", "擦汗" to "cahan.png", "红脸" to "honglian.png", "做鬼脸" to "zuoguilian.png",
+        "强" to "qiang.png", "如花" to "ruhua.png", "吐" to "tu.png", "惊喜" to "liangxi.png",
+        "敲打" to "qiaoda.png", "奋斗" to "fendou.png", "吐彩虹" to "tucaihong.png", "大哭" to "daku.png",
+        "嘿哈" to "heiha.png", "惊恐" to "jingkong.png", "囧" to "jiong.png", "难过" to "nanguo.png",
+        "斜眼" to "xieyan.png", "阴险" to "yinxian.png", "悠闲" to "youxian.png", "咒骂" to "zhouma.png",
+        "吃瓜群众" to "chiguaqunzhong.png", "绿帽子" to "lvmaozi.png", "敢怒不敢言" to "gannubuganyan.png", "求求了" to "qiuqiule.png",
+        "眼含热泪" to "yanhanrelei.png", "叹气" to "tanqi.png", "好开心" to "haokaixin.png", "不是吧" to "bushiba.png",
+        "鞠躬" to "jugong.png", "躺平" to "tangping.png", "九转大肠" to "jiuzhuandachang.png", "不你不想" to "bunibuxiang.png",
+        "一头乱麻" to "yitouluanma.png", "kisskiss" to "kisskiss.png", "你不大行" to "nibudaxing.png", "噢买尬" to "omg.png",
+        "宕机" to "dangji.png", "苦涩" to "kuse.png", "逞强落泪" to "chengqiangluolei.png", "求机位-黄脸" to "huanglianqiujiwei.png",
+        "求机位3" to "qiujiwei3.png", "点赞" to "jingxuan.png", "精选" to "jingxuanzan.png", "强壮" to "jiayou.png",
+        "碰拳" to "pengquan.png", "OK" to "ok.png", "击掌" to "jizhang.png", "左上" to "zuoshang.png",
+        "握手" to "woshou.png", "抱拳" to "baoquan.png", "勾引" to "gouyin.png", "拳头" to "quantou.png",
+        "弱" to "ruo.png", "胜利" to "shengli.png", "右边" to "youbian.png", "左边" to "zuobian.png",
+        "嘴唇" to "kiss.png", "心碎" to "shangxin.png", "凋谢" to "diaoxie.png", "愤怒" to "fennu.png",
+        "垃圾" to "laji.png", "啤酒" to "pijiu.png", "咖啡" to "kafei.png", "蛋糕" to "dangao.png",
+        "礼物" to "liwu.png", "撒花" to "sahua.png", "加一" to "jiayi.png", "减一" to "jianyi.png",
+        "okk" to "okk.png", "V5" to "V5.png", "绝" to "jue.png", "给力" to "geili.png",
+        "红包" to "hongbao.png", "屎" to "shi.png", "发" to "fa.png", "18禁" to "18jin.png",
+        "炸弹" to "zhadan.png", "西瓜" to "xigua.png", "加鸡腿" to "jiajitui.png", "握爪" to "wozhua.png",
+        "太阳" to "taiyang.png", "月亮" to "yueliang.png", "给跪了" to "geiguile.png", "蕉绿" to "jiaolv.png",
+        "扎心" to "zhaxin.png", "胡瓜" to "hugua.png", "打call" to "dacall.png", "栓Q" to "shuanq.png",
+        "雪花" to "xuehua.png", "圣诞树" to "shengdanshu.png", "平安果" to "pinganguo.png", "圣诞帽" to "shengdanmao.png",
+        "气球" to "qiqiu.png", "烟花" to "yanhua.png", "福" to "fu.png", "candy" to "candy.png",
+        "糖葫芦" to "tanghulu.png", "鞭炮" to "bianpao.png", "元宝" to "yuanbao.png", "灯笼" to "denglong.png",
+        "锦鲤" to "jinli.png", "巧克力" to "qiaokeli.png", "戒指" to "jiezhi.png", "棒棒糖" to "bangbangtang.png",
+        "纸飞机" to "zhifeiji.png", "粽子" to "zongzi.png",
+    )
+    fun fileOf(name: String): String? {
+        val n = name.trim().trim('[', ']')
+        return FILES[n] ?: FILES[n.lowercase()]
+    }
+}

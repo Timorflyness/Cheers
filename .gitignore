@@ -1,0 +1,16 @@
+.gradle/
+build/
+app/build/
+dycore/build/
+local.properties
+gradle-home/
+*.iml
+.idea/
+.kotlin/
+keystore/
+*.jks
+*.keystore
+*.apk
+*.aab
+*.zip
+README-*.md
