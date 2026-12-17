@@ -1,9 +1,9 @@
 {
-  "versionCode": 2763,
-  "versionName": "25.63.105.1",
-  "size": 18024049,
-  "md5": "59410EEE2DB328BBFAB5625F1386ECA1",
-  "sha256": "cd2f59bbb6f7c795390dd60ead9313b1f464afdbe59dccfcac58cbe0584244f5",
-  "url": "https://gitee.com/timorsaa/cheers/raw/master/Cheers-25.63.105.1-release.apk",
-  "changelog": "抖音分区增加直播和精选页面，红果增加了红果短剧和红果漫剧页面，优化了大量的已知问题"
+  "versionCode": 2772,
+  "versionName": "25.63.110.2",
+  "size": 18548529,
+  "md5": "18774063374EA4F4711DD0CA0A7EF73E",
+  "sha256": "E12FE0ADDC82AAF9D7B95639914944725E1246CD994535B9036753C446CC0F28",
+  "url": "https://github.com/Timorflyness/Cheers/raw/main/Cheers-25.63.110.2-release.apk",
+  "changelog": "优化弹幕问题，修复bug"
 }
