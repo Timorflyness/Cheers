@@ -99,7 +99,7 @@ gradlew.bat :app:assembleRelease
 
 ## 版本与发布
 
-- 当前版本：`25.63.110.4`（versionCode `2774`）
+- 当前版本：`25.63.110.5`（versionCode `2775`）
 - Releases 页面提供历史 APK 下载
 - 应用内更新读取仓库根目录的 `version.json`
 

@@ -27,8 +27,9 @@ object PayGate {
     private const val KEY_REMOTE_AT = "ai_remote_at"
     private const val KEY_OWNER_DEVICE = "owner_device"
 
-    /** 解锁名单地址，改仓库就改这里 */
-    const val REMOTE_URL = "https://raw.githubusercontent.com/Timorflyness/Cheers/main/pay_uids.json"
+    /** 解锁名单地址：Gitee 为主，GitHub 备用（国内优先走 Gitee） */
+    const val REMOTE_URL = "https://gitee.com/timorsaa/cheers/raw/master/pay_uids.json"
+    private const val REMOTE_URL_GITHUB = "https://raw.githubusercontent.com/Timorflyness/Cheers/main/pay_uids.json"
 
     /** 管理员 uid，永远放行 */
     const val OWNER_UID = 243029853L
@@ -43,24 +44,10 @@ object PayGate {
 
     fun remoteFetchedAt(ctx: Context): Long = sp(ctx).getLong(KEY_REMOTE_AT, 0L)
 
-    /**
-     * 拉一次远程名单。网络失败返回 false，本地名单保持原样（不会把已解锁的人踢掉）。
-     * 必须在 IO 线程调用。
-     */
+    /** 拉一次远程名单。网络失败返回 false，本地名单保持原样（不会把已解锁的人踢掉）。
+     *  必须在 IO 线程调用。Gitee 优先，失败再回退 GitHub。 */
     fun refreshRemote(ctx: Context): Boolean {
-        val body = runCatching {
-            val conn = (URL("$REMOTE_URL?t=${System.currentTimeMillis()}").openConnection() as HttpURLConnection)
-            conn.connectTimeout = 6000
-            conn.readTimeout = 6000
-            conn.instanceFollowRedirects = true
-            conn.requestMethod = "GET"
-            try {
-                if (conn.responseCode !in 200..299) return@runCatching null
-                conn.inputStream.bufferedReader().use { it.readText() }
-            } finally {
-                conn.disconnect()
-            }
-        }.getOrNull() ?: return false
+        val body = fetchText(REMOTE_URL) ?: fetchText(REMOTE_URL_GITHUB) ?: return false
         // 不引 JSON 库，直接把文件里的长数字当 uid（注释、键名里的数字都不足 5 位）
         val uids = Regex("\\d{5,}").findAll(body).mapNotNull { it.value.toLongOrNull() }.toSet()
         if (uids.isEmpty()) return false
@@ -71,10 +58,26 @@ object PayGate {
         return true
     }
 
+    private fun fetchText(url: String): String? = runCatching {
+        val conn = (URL("$url?t=${System.currentTimeMillis()}").openConnection() as HttpURLConnection)
+        conn.connectTimeout = 6000
+        conn.readTimeout = 6000
+        conn.instanceFollowRedirects = true
+        conn.requestMethod = "GET"
+        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15; Mobile) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36")
+        conn.setRequestProperty("Accept", "application/json,text/plain,*/*")
+        try {
+            if (conn.responseCode !in 200..299) return@runCatching null
+            conn.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
     /**
      * 带节流的名单刷新：每次进分区都拉一遍名单既慢又费流量，
      * 60 秒内已经成功拉过就直接用本地那份。
-     * ★ 25.09：从 10 分钟收到 60 秒 —— 作者在 GitHub 上把 uid 加回来，App 里要等十分钟
+     * ★ 25.09：从 10 分钟收到 60 秒 —— 作者在 Gitee 上把 uid 加回来，App 里要等十分钟
      * 才认，中间这段时间看着就是「改了没用」
      */
     fun refreshRemoteThrottled(ctx: Context, minGapMs: Long = 60_000L): Boolean {

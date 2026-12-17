@@ -1,9 +1,9 @@
 {
-  "versionCode": 2774,
-  "versionName": "25.63.110.4",
+  "versionCode": 2775,
+  "versionName": "25.63.110.5",
   "size": 18548529,
-  "md5": "667C380C655DBE2BF54AC8D2CE65B114",
-  "sha256": "098FDA038A00835C7BAFBFB84FB4DD03762E11F580AC622FCB91A479E8B69CEB",
-  "url": "https://gitee.com/timorsaa/cheers/releases/download/v25.63.110.4/Cheers-25.63.110.4-release.apk",
-  "changelog": "修复检查更新无法连接服务器，更新源切换为 Gitee；修复弹幕问题，解决已知 bug"
+  "md5": "A6A673B8F2432DAEA675A92C2067FC36",
+  "sha256": "012F20DAE378987ABCC43DB036B6B226A7CD5AED8FCDE9F5A554026F5198497A",
+  "url": "https://gitee.com/timorsaa/cheers/releases/download/v25.63.110.5/Cheers-25.63.110.5-release.apk",
+  "changelog": "捐赠解锁名单改用 Gitee 获取，保留 GitHub 备用"
 }

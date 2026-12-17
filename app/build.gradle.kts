@@ -20,8 +20,8 @@ android {
         applicationId = "com.lihuan.bili"
         minSdk = 31
         targetSdk = 37
-        versionCode = 2774
-        versionName = "25.63.110.4"
+        versionCode = 2775
+        versionName = "25.63.110.5"
         vectorDrawables { useSupportLibrary = true }
         // 缂傚倷妞掗崟姗€宕瑰ú顏呭€?SDK 闂?gomobile 缂傚倸鍊搁崐褰掓偋濠婂啠鏋?Go 闂備礁鎲￠崝鏇㈠箠韫囨稒鍋嬮柟鎯板Г閺咁剟鎮橀悙鎻掆挃婵″眰鍔庣槐鎺撳緞婵犲嫅锝夋煟韫囥儳鐣电€殿喗鎮傚畷鐔碱敂閸♀晙绱樺┑?7MB+ 闂?so闂備焦瀵х粙鎴︽嚐椤栨縿浜圭憸鏃堝箖?arm64 闂備胶顭堢换鎰矓鐎靛憡顐介梺顒€绉寸粈宀勬煕濞戝崬澧扮紒澶庡亹缁辨捇宕奸敐搴℃暯缂備焦銇炵欢姘暦?
         ndk { abiFilters += listOf("arm64-v8a") }
